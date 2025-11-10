@@ -1,0 +1,74 @@
+{
+  "name": "skillswap-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": ".electron/main.mjs",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "dev:electron": "concurrently -k \"vite --port 5173\" \"cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .electron/main.mjs\"",
+    "build": "tsc -b && vite build",
+    "build:win": "cross-env ELECTRON_BUILDER_DISABLE_CODE_SIGNING=true vite build && electron-builder -w",
+    "electron:run:prod": "vite build && cross-env NODE_ENV=production electron .electron/main.mjs",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "android:init": "npx cap add android",
+    "android:copy": "vite build && npx cap copy android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/core": "^7.4.4",
+    "@supabase/supabase-js": "^2.80.0",
+    "@tanstack/react-query": "^5.90.7",
+    "astral-regex": "^2.0.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.553.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.5",
+    "slice-ansi": "^7.1.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.1.1",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.3",
+    "vite": "^7.2.2",
+    "vite-plugin-pwa": "^1.1.0",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.skillswap.app",
+    "directories": {
+      "buildResources": "public"
+    },
+    "files": [
+      "dist/**",
+      ".electron/**",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  }
+}
